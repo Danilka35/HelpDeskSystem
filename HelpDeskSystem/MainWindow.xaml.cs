@@ -178,7 +178,8 @@ namespace HelpDeskSystem
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ошибка сохранения: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                var details = ex.InnerException?.Message ?? ex.Message;
+                MessageBox.Show($"Ошибка сохранения: {details}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -205,7 +206,8 @@ namespace HelpDeskSystem
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ошибка смены статуса: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                var details = ex.InnerException?.Message ?? ex.Message;
+                MessageBox.Show($"Ошибка смены статуса: {details}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

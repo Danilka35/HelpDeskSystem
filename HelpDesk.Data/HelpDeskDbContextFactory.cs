@@ -13,6 +13,8 @@ namespace HelpDesk.Data
     {
         public static HelpDeskDbContext Create(string connectionString)
         {
+            AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+
             var options = new DbContextOptionsBuilder<HelpDeskDbContext>()
                 .UseNpgsql(connectionString)
                 .Options;
